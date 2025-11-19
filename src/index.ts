@@ -1,4 +1,4 @@
-import express, { Request, Response } from "express";
+import express, { Request, Response } from "express"
 
 const app = express();
 app.use(express.json());
@@ -20,32 +20,47 @@ app.get("/products", (req: Request, res: Response) => {
     res.json(result)
 })
 
-app.get ("/products/:id", (req: Request, res:Response) =>{
+app.get("/products/:id", (req: Request, res: Response) => {
     const id = Number(req.params.id)
-    const product = products.find (p => p.id  === id)
-    if (!product) return 
-    res.status(404).json ({error: "Not found"})
-    res.json (product)
+    const product = products.find(p => p.id === id)
+    if (!product) return
+    res.status(404).json({ error: "Not found" })
+    res.json(product)
 })
 
-app.post ("/products" , (req : Request, res : Response) => {
+app.post("/products", (req: Request, res: Response) => {
     const newProduct = {
-        id: products.length + 1 ,
-        name : req.body.name,
-        price : req.body.price,
-        category : req.body.category
+        id: products.length + 1,
+        name: req.body.name,
+        price: req.body.price,
+        category: req.body.category
     }
     products.push(newProduct)
     res.json(newProduct)
 })
 
-app.put ("/products/:id", (req: Request, res: Response) =>{
-    const id = Number (req.params.id)
-    const product = products.find (p => p.id === id)
+app.put("/products/:id", (req: Request, res: Response) => {
+    const id = Number(req.params.id)
+    const product = products.find(p => p.id === id)
 
     if (!product) return
 
-    res.status(404).json ({error: "Not found"})
+    res.status(404).json({ error: "Not found" })
 
-    if (req.body)
+    if (req.body.name) product.name = req.body.name
+
+    if (req.body.price) product.price = req.body.price
+
+    if (req.body.category) product.category = req.body.category
+
+    res.json(product)
 })
+
+app.delete("/products/:id", (req: Request, res: Response) => {
+const id  =Number (req.params.id)
+products = products.filter(p => p.id ==id )
+res.json ({message: "deleted }"})
+app.listen(3000, ()=> {
+    console.log("Server runnig on port 3000")
+})
+}) 
